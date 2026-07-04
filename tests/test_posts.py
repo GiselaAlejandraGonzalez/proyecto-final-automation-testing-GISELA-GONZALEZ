@@ -23,7 +23,7 @@ def test_post_update(put_data):
         title=put_data["title"],
         body=put_data["body"],
         user_id=put_data["userId"],
-        post_id=put_data["id"]  # Sacamos el ID 1 que pusiste en la fixture
+        post_id=put_data["id"]  
     )
     check.equal(response.status_code, 200)
     check.is_in("id", response.json())
@@ -32,7 +32,6 @@ def test_post_update(put_data):
 def test_post_deletion(delete_data):
     logger.info("Test de DELETE")
     # Para borrar en JSONPlaceholder solo necesitas el ID numérico.
-    # Como tu fixture delete_data no tiene un ID adentro, podemos pasarle un ID fijo como el 1.
     response = api.delete_post(post_id=1) 
     check.equal(response.status_code, 200)
 
